@@ -70,34 +70,12 @@ export const AtmosphereParticles: React.FC<AtmosphereParticlesProps> = ({ scroll
 
       const prog = scrollRef.current;
 
-      // In Christmas Offer Scene (prog >= 0.88), render subtle holiday snow
-      if (prog >= 0.88) {
-        particles.forEach((p, idx) => {
-          p.vx = Math.sin(time * 0.001 + idx) * 8 * p.z;
-          p.vy = (18 + (idx % 12)) * p.z; // gentle snowfall
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          if (p.y > height + 20) p.y = -20;
-          if (p.x > width + 20) p.x = -20;
-          if (p.x < -20) p.x = width + 20;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.fillStyle = idx % 4 === 0 ? 'rgba(189, 161, 106, 0.5)' : 'rgba(248, 246, 238, 0.65)';
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.6 * p.z, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-        return;
-      }
-
       // Determine active world index strictly:
       let activeWorldIdx = 0;
-      if (prog < 0.16) activeWorldIdx = 0; // Desert
-      else if (prog < 0.32) activeWorldIdx = 1; // Forest
-      else if (prog < 0.48) activeWorldIdx = 2; // Rose
-      else if (prog < 0.64) activeWorldIdx = 3; // Ocean
+      if (prog < 0.15) activeWorldIdx = 0; // Desert
+      else if (prog < 0.31) activeWorldIdx = 1; // Forest
+      else if (prog < 0.47) activeWorldIdx = 2; // Rose
+      else if (prog < 0.63) activeWorldIdx = 3; // Ocean
       else if (prog < 0.78) activeWorldIdx = 4; // Volcano
       else activeWorldIdx = -1; // Collection
 

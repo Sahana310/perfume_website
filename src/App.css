@@ -46,11 +46,11 @@ body {
   background: rgba(212, 175, 55, 0.8);
 }
 
-/* Long Scrollable Master Container for 7 Scenes */
+/* Long Scrollable Master Container for 6 Scenes */
 .luxury-container {
   position: relative;
   width: 100%;
-  height: 700vh;
+  height: 600vh;
   background-color: #070709;
 }
 

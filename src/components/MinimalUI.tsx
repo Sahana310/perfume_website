@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Menu, X, ChevronDown, Sparkles } from 'lucide-react';
-import { WORLDS } from '../types';
+import { Volume2, VolumeX, Menu, X, ChevronDown } from 'lucide-react';
 import { audioEngine } from './AudioEngine';
 
 interface MinimalUIProps {
@@ -10,15 +9,14 @@ interface MinimalUIProps {
   onScrollToExplore: () => void;
 }
 
-// 7 Functional Navigation Scenes
+// 6 Functional Navigation Scenes
 const SCENES = [
   { id: 1, label: '01', name: 'Golden Desert' },
   { id: 2, label: '02', name: 'Emerald Forest' },
   { id: 3, label: '03', name: 'Crimson Floral' },
-  { id: 4, label: '04', name: 'Ocean' },
-  { id: 5, label: '05', name: 'Volcanic' },
-  { id: 6, label: '06', name: 'Collection' },
-  { id: 7, label: '07', name: 'Christmas Offer', isFestive: true },
+  { id: 4, label: '04', name: 'Sapphire Ocean' },
+  { id: 5, label: '05', name: 'Volcanic Obsidian' },
+  { id: 6, label: '06', name: 'The Collection' },
 ];
 
 export const MinimalUI: React.FC<MinimalUIProps> = ({
@@ -135,7 +133,7 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
         </button>
       </header>
 
-      {/* RIGHT SIDE NAVIGATION: 7 Milestones */}
+      {/* RIGHT SIDE NAVIGATION: 6 Milestones */}
       <nav
         aria-label="Scene Navigation"
         style={{
@@ -153,7 +151,6 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
       >
         {SCENES.map((scene, idx) => {
           const isActive = currentSceneIndex === idx;
-          const isFestive = scene.isFestive;
 
           return (
             <button
@@ -173,7 +170,6 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
               }}
             >
               {isActive ? (
-                // Active ring with inner dot matching reference screenshot
                 <span
                   style={{
                     display: 'flex',
@@ -182,10 +178,8 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
                     width: '12px',
                     height: '12px',
                     borderRadius: '50%',
-                    border: isFestive ? '1px solid #BDA16A' : '1px solid #ffffff',
-                    boxShadow: isFestive
-                      ? '0 0 12px rgba(189, 161, 106, 0.9)'
-                      : '0 0 10px rgba(255, 255, 255, 0.7)',
+                    border: '1px solid #ffffff',
+                    boxShadow: '0 0 10px rgba(255, 255, 255, 0.7)',
                   }}
                 >
                   <span
@@ -193,21 +187,18 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
                       width: '4px',
                       height: '4px',
                       borderRadius: '50%',
-                      backgroundColor: isFestive ? '#BDA16A' : '#ffffff',
+                      backgroundColor: '#ffffff',
                     }}
                   />
                 </span>
               ) : (
-                // Inactive dot
                 <span
                   style={{
                     display: 'block',
                     width: '4px',
                     height: '4px',
                     borderRadius: '50%',
-                    backgroundColor: isFestive
-                      ? 'rgba(189, 161, 106, 0.65)'
-                      : 'rgba(255, 255, 255, 0.45)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.45)',
                     transition: 'all 0.3s ease',
                   }}
                 />
@@ -221,7 +212,7 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
       <div
         style={{
           position: 'fixed',
-          bottom: '32px',
+          bottom: '22px',
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: 45,
@@ -240,9 +231,9 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '8px',
+            gap: '6px',
             cursor: 'pointer',
-            padding: '10px 20px',
+            padding: '8px 18px',
             fontFamily: "'Montserrat', sans-serif",
             fontSize: '10px',
             letterSpacing: '0.28em',
@@ -264,7 +255,7 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
         </button>
       </div>
 
-      {/* MINIMALIST MENU DRAWER (7 SCENES) */}
+      {/* MINIMALIST MENU DRAWER (6 SCENES) */}
       {menuOpen && (
         <div
           style={{
@@ -307,7 +298,6 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {SCENES.map((scene, idx) => {
                 const isActive = currentSceneIndex === idx;
-                const isOffer = scene.isFestive;
 
                 return (
                   <button
@@ -320,19 +310,12 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
                       background: 'none',
                       border: 'none',
                       textAlign: 'left',
-                      padding: isOffer ? '12px 0 0 0' : '0',
-                      borderTop: isOffer ? '1px solid rgba(189, 161, 106, 0.25)' : 'none',
+                      padding: 0,
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'baseline',
                       gap: '16px',
-                      color: isActive
-                        ? isOffer
-                          ? '#BDA16A'
-                          : '#ffffff'
-                        : isOffer
-                        ? '#BDA16A'
-                        : '#6b7280',
+                      color: isActive ? '#ffffff' : '#6b7280',
                       transition: 'color 0.25s ease',
                     }}
                   >
@@ -341,8 +324,8 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
                         fontFamily: "'Montserrat', sans-serif",
                         fontSize: '11px',
                         letterSpacing: '0.15em',
-                        color: isOffer ? '#BDA16A' : isActive ? '#d4af37' : '#4b5563',
-                        fontWeight: isOffer ? 600 : 400,
+                        color: isActive ? '#d4af37' : '#4b5563',
+                        fontWeight: 400,
                       }}
                     >
                       {scene.label}
@@ -350,8 +333,8 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
                     <span
                       style={{
                         fontFamily: "'Cormorant Garamond', serif",
-                        fontSize: isOffer ? '22px' : '20px',
-                        fontWeight: isOffer ? 600 : 300,
+                        fontSize: '20px',
+                        fontWeight: 300,
                         letterSpacing: '0.04em',
                       }}
                     >
@@ -379,7 +362,7 @@ export const MinimalUI: React.FC<MinimalUIProps> = ({
                 display: 'block',
               }}
             >
-              TRIGGER10X Campaign Showcase
+              Five Sensory Worlds
             </span>
           </div>
         </div>

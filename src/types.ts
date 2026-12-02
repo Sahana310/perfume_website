@@ -1,3 +1,10 @@
+export interface WorldDetails {
+  inspiration: string;
+  mood: string;
+  aromaticCharacter: string;
+  sensoryDescription: string;
+}
+
 export interface WorldConfig {
   id: number;
   slug: string;
@@ -5,6 +12,7 @@ export interface WorldConfig {
   navName: string;
   headline: string;
   description: string;
+  details: WorldDetails;
   accentColor: string;
   bgImage: string;
   bottleImage: string;
@@ -30,8 +38,18 @@ export const WORLDS: WorldConfig[] = [
     slug: 'golden-desert',
     label: '01',
     navName: 'Golden Desert',
-    headline: 'Inspired by Warmth',
-    description: 'An expression of golden sunlight, rich amber and timeless elegance.',
+    headline: 'The Essence of Warmth',
+    description:
+      'Inspired by sun-kissed dunes, rich amber and the timeless warmth of golden landscapes. An expression of refined elegance.',
+    details: {
+      inspiration:
+        'Sunlight lingering across sculpted desert dunes at dusk, capturing the quiet radiance of endless golden horizons.',
+      mood: 'Radiant, tranquil, and enveloping — a serene warmth shaped by stillness and light.',
+      aromaticCharacter:
+        'Warm amber-toned character with golden resinous depth and sunlit softness.',
+      sensoryDescription:
+        'A luminous impression of desert air cooling toward twilight, balanced with poised, unhurried warmth.',
+    },
     accentColor: '#d4af37',
     bgImage: '/assets/desert_bg.jpg',
     bottleImage: '/assets/bottle_amber.png',
@@ -55,8 +73,18 @@ export const WORLDS: WorldConfig[] = [
     slug: 'emerald-forest',
     label: '02',
     navName: 'Emerald Forest',
-    headline: 'Inspired by Nature',
-    description: 'A refreshing journey through lush greenery and earthy tranquillity.',
+    headline: 'Nature in Every Note',
+    description:
+      'A refreshing escape into lush greenery, earthy textures and the calming stillness of nature.',
+    details: {
+      inspiration:
+        'Morning light drifting through a sheltered woodland canopy after rainfall, where greenery feels vibrant and untamed.',
+      mood: 'Restorative, grounded, and calm — a peaceful refuge steeped in natural stillness.',
+      aromaticCharacter:
+        'Crisp botanical-toned character evoking damp leaves, mossy shade, and clean forest air.',
+      sensoryDescription:
+        'Cool mist woven through sun-dappled foliage, bringing an immediate sense of clarity and natural balance.',
+    },
     accentColor: '#10b981',
     bgImage: '/assets/forest_bg.jpg',
     bottleImage: '/assets/bottle_emerald.png',
@@ -80,8 +108,18 @@ export const WORLDS: WorldConfig[] = [
     slug: 'crimson-floral',
     label: '03',
     navName: 'Crimson Floral',
-    headline: 'Inspired by Passion',
-    description: 'A captivating expression of delicate florals and enduring sophistication.',
+    headline: 'An Expression of Passion',
+    description:
+      'Inspired by delicate rose petals and rich floral depth, capturing romance and timeless sophistication.',
+    details: {
+      inspiration:
+        'Layers of crimson velvet petals opening in quiet evening light, celebrating poise and enduring emotion.',
+      mood: 'Intimate, poetic, and expressive — rich with soft drama and classic elegance.',
+      aromaticCharacter:
+        'Lush floral-toned character balancing plush petal softness with warm evening depth.',
+      sensoryDescription:
+        'A tactile impression of dew-touched silk and deep crimson bloom, unfolding gracefully on lingering air.',
+    },
     accentColor: '#e11d48',
     bgImage: '/assets/rose_bg.jpg',
     bottleImage: '/assets/bottle_ruby.png',
@@ -102,11 +140,21 @@ export const WORLDS: WorldConfig[] = [
   },
   {
     id: 4,
-    slug: 'ocean',
+    slug: 'sapphire-ocean',
     label: '04',
-    navName: 'Ocean',
-    headline: 'Inspired by Freedom',
-    description: 'An invigorating escape into the freshness of the endless ocean.',
+    navName: 'Sapphire Ocean',
+    headline: 'A Breath of Freedom',
+    description:
+      'Inspired by endless blue waters, refreshing ocean breezes and the purity of coastal landscapes.',
+    details: {
+      inspiration:
+        'Open coastal swells catching bright daylight along an unbroken horizon of water and sky.',
+      mood: 'Expansive, invigorating, and weightless — defined by pure clarity and fluid motion.',
+      aromaticCharacter:
+        'Breezy marine-toned character reminiscent of sea mist, sun-bleached air, and mineral freshness.',
+      sensoryDescription:
+        'A crisp surge of ocean spray carried across cool salt wind, settling into luminous coastal calm.',
+    },
     accentColor: '#38bdf8',
     bgImage: '/assets/ocean_bg.jpg',
     bottleImage: '/assets/bottle_sapphire.png',
@@ -127,11 +175,21 @@ export const WORLDS: WorldConfig[] = [
   },
   {
     id: 5,
-    slug: 'volcanic',
+    slug: 'volcanic-obsidian',
     label: '05',
-    navName: 'Volcanic',
-    headline: 'Inspired by Intensity',
-    description: 'A bold expression of depth, mystery and understated power.',
+    navName: 'Volcanic Obsidian',
+    headline: 'The Power of Intensity',
+    description:
+      'A bold expression of mystery, depth and strength, inspired by the dramatic beauty of volcanic landscapes.',
+    details: {
+      inspiration:
+        'Sculpted dark basalt cliffs illuminated by glowing embers against a dramatic nocturnal sky.',
+      mood: 'Commanding, sculptural, and enigmatic — built on the tension between shadow and inner warmth.',
+      aromaticCharacter:
+        'Deep smoky-toned character with dark mineral resonance and smouldering warmth.',
+      sensoryDescription:
+        'The quiet intensity of dark stone radiating residual heat, leaving a bold yet composed impression.',
+    },
     accentColor: '#f97316',
     bgImage: '/assets/volcano_bg.jpg',
     bottleImage: '/assets/bottle_volcano.png',

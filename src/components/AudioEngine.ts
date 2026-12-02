@@ -6,7 +6,6 @@
 // - Ocean: Rolling surf wave swells & spray mist
 // - Volcanic: Gentle wind & delicate ember crackles (zero mechanical rumble)
 // - Collection: Refined luxury gallery tonal resonance
-// - Christmas: Sophisticated festive celesta chimes & soft acoustic piano chords
 
 class LuxuryAudioEngine {
   private ctx: AudioContext | null = null;
@@ -48,7 +47,7 @@ class LuxuryAudioEngine {
       // Setup dynamic procedural ocean wave swell
       this.setupOceanWaveEngine();
 
-      // Setup periodic natural sound generator (bird calls, delicate chimes, ember crackles, festive bells)
+      // Setup periodic natural sound generator (bird calls, delicate chimes, ember crackles)
       this.startNaturalEventLoop();
     } catch (e) {
       console.warn('AudioContext deferred initialization:', e);
@@ -178,10 +177,6 @@ class LuxuryAudioEngine {
           if (Math.random() > 0.5) {
             this.playGalleryTone();
           }
-          break;
-        case 6:
-          // Christmas Offer: sophisticated festive celesta bell chime
-          this.playFestiveBell();
           break;
       }
     }, 2800);
@@ -315,30 +310,9 @@ class LuxuryAudioEngine {
     osc.stop(t + 2.05);
   }
 
-  // Christmas Offer: sophisticated festive celesta chime
-  private playFestiveBell() {
-    if (!this.ctx || !this.masterGain) return;
-    const t = this.ctx.currentTime;
-    const bellNotes = [1046.5, 1318.51, 1567.98, 2093.0]; // C6, E6, G6, C7
-    const freq = bellNotes[Math.floor(Math.random() * bellNotes.length)];
-
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, t);
-
-    gain.gain.setValueAtTime(0.045, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
-
-    osc.connect(gain);
-    gain.connect(this.masterGain);
-    osc.start(t);
-    osc.stop(t + 1.45);
-  }
-
-  // Synchronise soundscape seamlessly with the visible environment (0 to 6)
+  // Synchronise soundscape seamlessly with the visible environment (0 to 5)
   public setScene(index: number) {
-    this.currentSceneIndex = Math.max(0, Math.min(6, index));
+    this.currentSceneIndex = Math.max(0, Math.min(5, index));
     if (!this.ctx || !this.masterGain) return;
 
     const t = this.ctx.currentTime;
@@ -369,10 +343,6 @@ class LuxuryAudioEngine {
         case 5: // Collection: quiet pristine space
           this.airFilter.frequency.setTargetAtTime(500, t, 0.8);
           this.airGain.gain.setTargetAtTime(0.08, t, 0.6);
-          break;
-        case 6: // Christmas: soft warm festive room
-          this.airFilter.frequency.setTargetAtTime(600, t, 0.8);
-          this.airGain.gain.setTargetAtTime(0.1, t, 0.6);
           break;
       }
     }

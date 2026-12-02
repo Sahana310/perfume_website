@@ -6,25 +6,24 @@ interface WorldBackgroundsProps {
   scrollProgress: number; // 0 to 1
 }
 
-// 7 Scenes Milestones
-// 0: Desert (0.00 - 0.13)
-// 1: Forest (0.16 - 0.29)
-// 2: Rose   (0.32 - 0.45)
-// 3: Ocean  (0.48 - 0.61)
-// 4: Volcano(0.64 - 0.77)
-// 5: Collection (0.80 - 0.88)
-// 6: Christmas Offer (0.91 - 1.00)
+// 6 Scenes Milestones
+// 0: Golden Desert    (0.00 - 0.13)
+// 1: Emerald Forest   (0.17 - 0.29)
+// 2: Crimson Floral   (0.33 - 0.45)
+// 3: Sapphire Ocean   (0.49 - 0.61)
+// 4: Volcanic Obsidian (0.65 - 0.76)
+// 5: The Collection   (0.80 - 1.00)
 
 const MILESTONES = [
-  { start: 0.00, end: 0.13 }, // Desert
-  { start: 0.16, end: 0.29 }, // Forest
-  { start: 0.32, end: 0.45 }, // Rose
-  { start: 0.48, end: 0.61 }, // Ocean
-  { start: 0.64, end: 0.77 }, // Volcano
+  { start: 0.00, end: 0.13 }, // Golden Desert
+  { start: 0.17, end: 0.29 }, // Emerald Forest
+  { start: 0.33, end: 0.45 }, // Crimson Floral
+  { start: 0.49, end: 0.61 }, // Sapphire Ocean
+  { start: 0.65, end: 0.76 }, // Volcanic Obsidian
 ];
 
 export const WorldBackgrounds: React.FC<WorldBackgroundsProps> = ({ scrollProgress }) => {
-  const transitionWindow = 0.03;
+  const transitionWindow = 0.04;
 
   const getWorldState = (index: number) => {
     const { start, end } = MILESTONES[index];
@@ -75,25 +74,25 @@ export const WorldBackgrounds: React.FC<WorldBackgroundsProps> = ({ scrollProgre
     return { visible: true, opacity, scale, translateY, clipPath };
   };
 
-  // Studio Collection Background (Scene 06: 0.77 to 0.90)
+  // Studio Collection Background (Final Scene 06: enters 0.76 -> 0.80 and remains active through 1.00)
   const getStudioState = () => {
-    const start = 0.78;
-    const end = 0.88;
-    const trans = 0.03;
+    const start = 0.80;
+    const trans = 0.04;
 
-    if (scrollProgress < start - trans || scrollProgress > end + trans) {
+    if (scrollProgress < start - trans) {
       return { visible: false, opacity: 0, scale: 1.08 };
     }
 
     let opacity = 1;
-    let scale = 1.08;
+    let scale = 1.05;
 
     if (scrollProgress < start) {
       opacity = (scrollProgress - (start - trans)) / trans;
-      scale = 1.12 - opacity * 0.04;
-    } else if (scrollProgress > end) {
-      opacity = 1 - (scrollProgress - end) / trans;
-      scale = 1.08 - (1 - opacity) * 0.04;
+      scale = 1.11 - opacity * 0.06;
+    } else {
+      opacity = 1;
+      const tailT = (scrollProgress - start) / (1 - start);
+      scale = 1.05 - tailT * 0.03;
     }
 
     return { visible: true, opacity, scale };
